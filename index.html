@@ -1,0 +1,724 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Quest</title>
+
+  <style>
+    :root {
+      --navy: #17243d;
+      --blue: #284c78;
+      --gold: #f4c95d;
+      --cream: #fff8e7;
+      --paper: #f7edd3;
+      --ink: #28231d;
+      --green: #5c815b;
+      --red: #aa4a44;
+      --shadow: 0 8px 0 rgba(23, 36, 61, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,.3)),
+        #d9c69c;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    header {
+      padding: 24px 16px;
+      color: var(--cream);
+      text-align: center;
+      background:
+        linear-gradient(rgba(23, 36, 61, .9), rgba(23, 36, 61, .9)),
+        repeating-linear-gradient(
+          45deg,
+          #243b60 0,
+          #243b60 8px,
+          #1a2d4c 8px,
+          #1a2d4c 16px
+        );
+      border-bottom: 5px solid var(--gold);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0 #0d1525;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #f9dd8b;
+      font-size: 1.1rem;
+    }
+
+    .game-shell {
+      width: min(1100px, 94%);
+      margin: 28px auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+    }
+
+    .panel,
+    .main-card {
+      background: var(--paper);
+      border: 4px solid var(--navy);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 18px;
+      align-self: start;
+    }
+
+    .panel h2,
+    .main-card h2 {
+      margin-top: 0;
+      color: var(--navy);
+    }
+
+    .stats {
+      display: grid;
+      gap: 13px;
+      margin: 20px 0;
+    }
+
+    .stat-row {
+      display: grid;
+      gap: 5px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+
+    .bar {
+      height: 15px;
+      background: #d5c6a3;
+      border: 2px solid var(--navy);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 50%;
+      transition: width .3s ease;
+    }
+
+    #energyBar { background: var(--green); }
+    #stressBar { background: var(--red); }
+    #gradesBar { background: var(--blue); }
+    #moneyBar { background: var(--gold); }
+
+    .main-card {
+      min-height: 620px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      background-image: radial-gradient(#8b7650 0.7px, transparent 0.7px);
+      background-size: 8px 8px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-art {
+      padding: 18px;
+      margin: 18px 0;
+      text-align: center;
+      font-size: 3.8rem;
+      background: #e8d5aa;
+      border: 3px dashed var(--blue);
+    }
+
+    .event-box {
+      padding: 18px;
+      margin: 22px 0;
+      background: #fff9e9;
+      border-left: 7px solid var(--gold);
+      box-shadow: 3px 3px 0 rgba(23, 36, 61, .15);
+    }
+
+    .event-box h3 {
+      margin-top: 0;
+      color: var(--blue);
+    }
+
+    .choices {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: 3px solid var(--navy);
+      padding: 13px 16px;
+      color: var(--cream);
+      background: var(--blue);
+      font: inherit;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--navy);
+      transition: transform .12s, box-shadow .12s, background .12s;
+    }
+
+    button:hover {
+      background: #35669d;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--navy);
+    }
+
+    button:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--navy);
+    }
+
+    button.secondary {
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .log {
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 12px;
+      color: #453c2d;
+      background: #eadbb9;
+      border: 2px solid #927c50;
+      font-size: .94rem;
+    }
+
+    .log p {
+      margin: 6px 0;
+    }
+
+    .start-form {
+      display: grid;
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid var(--navy);
+      background: #fffdf4;
+      font: inherit;
+    }
+
+    .small-note {
+      color: #665b48;
+      font-size: .9rem;
+    }
+
+    .win {
+      color: #276329;
+    }
+
+    .lose {
+      color: #8d2525;
+    }
+
+    @media (max-width: 760px) {
+      .game-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .main-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Campus Quest</h1>
+    <p>Survive the semester. Make memories. Graduate victorious.</p>
+  </header>
+
+  <main class="game-shell">
+    <aside class="panel">
+      <h2>Student Dashboard</h2>
+
+      <div id="studentInfo" class="small-note">
+        Start your journey to see your student profile.
+      </div>
+
+      <div class="stats">
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>Energy</span>
+            <span id="energyText">—</span>
+          </div>
+          <div class="bar"><div id="energyBar" class="bar-fill"></div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>Stress</span>
+            <span id="stressText">—</span>
+          </div>
+          <div class="bar"><div id="stressBar" class="bar-fill"></div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>Grades</span>
+            <span id="gradesText">—</span>
+          </div>
+          <div class="bar"><div id="gradesBar" class="bar-fill"></div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>Budget</span>
+            <span id="moneyText">—</span>
+          </div>
+          <div class="bar"><div id="moneyBar" class="bar-fill"></div></div>
+        </div>
+      </div>
+
+      <p><strong>Week:</strong> <span id="weekText">—</span> / 12</p>
+      <p><strong>Friends:</strong> <span id="friendsText">—</span></p>
+
+      <h3>Journey Log</h3>
+      <div id="log" class="log">
+        <p>Your semester story will appear here.</p>
+      </div>
+    </aside>
+
+    <section class="main-card">
+      <div class="content" id="gameContent"></div>
+    </section>
+  </main>
+
+  <script>
+    const gameContent = document.getElementById("gameContent");
+    const logElement = document.getElementById("log");
+
+    let state = {
+      started: false,
+      name: "",
+      major: "",
+      week: 1,
+      energy: 75,
+      stress: 20,
+      grades: 55,
+      money: 80,
+      friends: 0,
+      finished: false
+    };
+
+    const clamp = (value, min = 0, max = 100) =>
+      Math.max(min, Math.min(max, value));
+
+    function addLog(message) {
+      const entry = document.createElement("p");
+      entry.textContent = message;
+      logElement.prepend(entry);
+    }
+
+    function updateDashboard() {
+      document.getElementById("studentInfo").innerHTML =
+        state.started
+          ? `<strong>${state.name}</strong><br>${state.major} major`
+          : "Start your journey to see your student profile.";
+
+      document.getElementById("energyText").textContent = state.energy;
+      document.getElementById("stressText").textContent = state.stress;
+      document.getElementById("gradesText").textContent = state.grades;
+      document.getElementById("moneyText").textContent = `$${state.money}`;
+      document.getElementById("weekText").textContent = state.week;
+      document.getElementById("friendsText").textContent = state.friends;
+
+      document.getElementById("energyBar").style.width = `${state.energy}%`;
+      document.getElementById("stressBar").style.width = `${state.stress}%`;
+      document.getElementById("gradesBar").style.width = `${state.grades}%`;
+      document.getElementById("moneyBar").style.width =
+        `${clamp(state.money, 0, 100)}%`;
+    }
+
+    function showStartScreen() {
+      gameContent.innerHTML = `
+        <h2>Welcome to Campus Quest</h2>
+
+        <p>
+          You have twelve weeks to balance classes, friendships, finances,
+          sleep, and the occasional completely avoidable campus disaster.
+        </p>
+
+        <div class="intro-art">📚 🚌 ☕ 🏫 🎓</div>
+
+        <form class="start-form" id="startForm">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" required placeholder="Alex Student" />
+          </div>
+
+          <div>
+            <label for="major">Your major</label>
+            <select id="major">
+              <option>Computer Science</option>
+              <option>Biology</option>
+              <option>History</option>
+              <option>Fine Arts</option>
+              <option>Business</option>
+              <option>Undecided</option>
+            </select>
+          </div>
+
+          <button type="submit">Begin the Semester</button>
+        </form>
+
+        <p class="small-note">
+          Tip: There is no perfect strategy. Every choice has consequences.
+        </p>
+      `;
+
+      document.getElementById("startForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        state.started = true;
+        state.name = document.getElementById("name").value.trim();
+        state.major = document.getElementById("major").value;
+
+        addLog(`Week 1: ${state.name} arrived on campus.`);
+        updateDashboard();
+        showEvent();
+      });
+    }
+
+    const events = [
+      {
+        title: "The Alarm Betrayal",
+        text: "Your alarm did not go off. You have ten minutes before your first class.",
+        choices: [
+          {
+            label: "Sprint across campus",
+            effect: { energy: -15, stress: 10, grades: 4 },
+            result: "You made it just in time, but your lungs may never forgive you."
+          },
+          {
+            label: "Accept defeat and email the professor",
+            effect: { stress: -5, grades: -5 },
+            result: "A respectful email softens the blow. You promise to do better."
+          },
+          {
+            label: "Skip class and get breakfast",
+            effect: { energy: 8, stress: -3, grades: -10, money: -8 },
+            result: "The breakfast burrito was excellent. Your attendance record was not."
+          }
+        ]
+      },
+      {
+        title: "Club Fair Chaos",
+        text: "Every club on campus wants your attention. You can only visit one table before your next class.",
+        choices: [
+          {
+            label: "Join the academic society",
+            effect: { grades: 6, friends: 2, stress: 4 },
+            result: "You found people who enjoy discussing oddly specific topics."
+          },
+          {
+            label: "Join intramural sports",
+            effect: { energy: -8, stress: -10, friends: 4 },
+            result: "You made new friends and discovered muscles you forgot existed."
+          },
+          {
+            label: "Join the gaming club",
+            effect: { friends: 3, energy: -5, stress: -5 },
+            result: "A tournament runs late. Somehow, you are now team captain."
+          }
+        ]
+      },
+      {
+        title: "The Cafeteria Conundrum",
+        text: "The cafeteria has a suspiciously long line, but your stomach is making executive decisions.",
+        choices: [
+          {
+            label: "Wait for the affordable meal",
+            effect: { energy: 12, stress: 4 },
+            result: "It took forever, but your wallet and stomach are both satisfied."
+          },
+          {
+            label: "Buy the fancy campus café meal",
+            effect: { energy: 18, money: -18, stress: -5 },
+            result: "You paid too much for lunch, but it was genuinely incredible."
+          },
+          {
+            label: "Drink coffee and move on",
+            effect: { energy: -4, stress: 12, grades: 2 },
+            result: "The coffee counts as a meal if you do not think about it too hard."
+          }
+        ]
+      },
+      {
+        title: "Midterm Mountain",
+        text: "Three exams are approaching, and your calendar has become a hostile document.",
+        choices: [
+          {
+            label: "Study all night",
+            effect: { energy: -25, stress: 18, grades: 15 },
+            result: "Your grades improve, but your sleep schedule becomes theoretical."
+          },
+          {
+            label: "Create a study group",
+            effect: { energy: -8, stress: -2, grades: 10, friends: 2 },
+            result: "You learned more than expected and made study sessions less miserable."
+          },
+          {
+            label: "Relax and trust your instincts",
+            effect: { energy: 5, stress: -12, grades: -12 },
+            result: "Your instincts had not reviewed chapters seven through twelve."
+          }
+        ]
+      },
+      {
+        title: "Roommate Diplomacy",
+        text: "Your roommate has borrowed your charger again and left three mugs near the sink.",
+        choices: [
+          {
+            label: "Have an honest conversation",
+            effect: { stress: -8, friends: 1 },
+            result: "Boundaries were established. The mugs remain a mystery."
+          },
+          {
+            label: "Leave a passive-aggressive note",
+            effect: { stress: 8, friends: -1 },
+            result: "The note is beautifully written and completely ineffective."
+          },
+          {
+            label: "Buy a second charger",
+            effect: { money: -12, stress: -4 },
+            result: "Peace is restored through consumer spending."
+          }
+        ]
+      },
+      {
+        title: "Campus Festival",
+        text: "There is music, food, and a booth offering free temporary tattoos.",
+        choices: [
+          {
+            label: "Attend with friends",
+            effect: { energy: -8, stress: -15, friends: 5, money: -8 },
+            result: "You danced badly, laughed loudly, and had a great night."
+          },
+          {
+            label: "Volunteer at the event",
+            effect: { energy: -12, stress: -5, friends: 3, grades: 3 },
+            result: "You helped make the event happen and earned serious community respect."
+          },
+          {
+            label: "Stay in and catch up",
+            effect: { energy: 8, stress: 4, grades: 7 },
+            result: "Your future self is grateful. Your current self is mildly disappointed."
+          }
+        ]
+      }
+    ];
+
+    let currentEvent = null;
+
+    function randomEvent() {
+      return events[Math.floor(Math.random() * events.length)];
+    }
+
+    function showEvent() {
+      if (state.finished) return;
+
+      if (state.week > 12) {
+        finishGame();
+        return;
+      }
+
+      currentEvent = randomEvent();
+
+      gameContent.innerHTML = `
+        <h2>Week ${state.week}: ${currentEvent.title}</h2>
+
+        <div class="event-box">
+          <h3>Campus Update</h3>
+          <p>${currentEvent.text}</p>
+        </div>
+
+        <p><strong>What will you do?</strong></p>
+        <div class="choices">
+          ${currentEvent.choices.map((choice, index) => `
+            <button data-choice="${index}">
+              ${choice.label}
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      document.querySelectorAll("[data-choice]").forEach(button => {
+        button.addEventListener("click", () => {
+          chooseOption(Number(button.dataset.choice));
+        });
+      });
+
+      updateDashboard();
+    }
+
+    function chooseOption(index) {
+      const choice = currentEvent.choices[index];
+
+      for (const [key, amount] of Object.entries(choice.effect)) {
+        state[key] += amount;
+      }
+
+      state.energy = clamp(state.energy);
+      state.stress = clamp(state.stress);
+      state.grades = clamp(state.grades);
+      state.friends = Math.max(0, state.friends);
+      state.money = Math.max(0, state.money);
+
+      addLog(`Week ${state.week}: ${choice.result}`);
+
+      if (state.energy <= 0 || state.stress >= 100 || state.grades <= 0) {
+        finishGame(false);
+        return;
+      }
+
+      state.week++;
+      showEvent();
+    }
+
+    function finishGame(success = true) {
+      state.finished = true;
+
+      const strongFinish =
+        state.grades >= 75 &&
+        state.energy >= 35 &&
+        state.stress < 75 &&
+        state.friends >= 8;
+
+      if (!success) {
+        let reason = "The semester became too difficult to manage.";
+
+        if (state.energy <= 0) {
+          reason = "You ran out of energy and had to take a serious break.";
+        } else if (state.stress >= 100) {
+          reason = "Your stress meter hit maximum capacity.";
+        } else if (state.grades <= 0) {
+          reason = "Your grades fell too far behind.";
+        }
+
+        gameContent.innerHTML = `
+          <h2 class="lose">Semester Over</h2>
+          <div class="event-box">
+            <p>${reason}</p>
+            <p>You made it to week ${state.week}. Every semester is a learning experience.</p>
+          </div>
+          <button class="secondary" onclick="restartGame()">Try Again</button>
+        `;
+
+        addLog(`The semester ended early: ${reason}`);
+        updateDashboard();
+        return;
+      }
+
+      gameContent.innerHTML = `
+        <h2 class="${strongFinish ? "win" : ""}">
+          ${strongFinish ? "🎓 You Conquered Campus Quest!" : "Semester Complete!"}
+        </h2>
+
+        <div class="intro-art">${strongFinish ? "🏆 🎓 🌟" : "📚 🎉 🏫"}</div>
+
+        <div class="event-box">
+          <p>
+            ${strongFinish
+              ? "You balanced academics, friendships, finances, and personal well-being like a campus legend."
+              : "You made it through the semester with stories, lessons, and only moderate damage."}
+          </p>
+
+          <p><strong>Final Report</strong></p>
+          <ul>
+            <li>Grades: ${state.grades}/100</li>
+            <li>Energy: ${state.energy}/100</li>
+            <li>Stress: ${state.stress}/100</li>
+            <li>Friends made: ${state.friends}</li>
+            <li>Money remaining: $${state.money}</li>
+          </ul>
+        </div>
+
+        <button class="secondary" onclick="restartGame()">Play Again</button>
+      `;
+
+      addLog("You completed the semester!");
+      updateDashboard();
+    }
+
+    function restartGame() {
+      state = {
+        started: false,
+        name: "",
+        major: "",
+        week: 1,
+        energy: 75,
+        stress: 20,
+        grades: 55,
+        money: 80,
+        friends: 0,
+        finished: false
+      };
+
+      logElement.innerHTML = "<p>Your semester story will appear here.</p>";
+      updateDashboard();
+      showStartScreen();
+    }
+
+    updateDashboard();
+    showStartScreen();
+  </script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
